@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "@php-wasm/universal": "^3.1.54",
+    "@php-wasm/web-8-3": "3.1.54",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
+    "pretendard": "^1.3.9"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "test": "node check.mjs"
+  },
+  "name": "demo-groupware",
+  "private": true
+}

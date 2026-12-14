@@ -1,0 +1,6 @@
+.app-splash{display:none}
+.app-launching .app-splash{display:flex;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;background:#fff;animation:splash-failsafe 0s 4.5s forwards}
+.app-splash img{display:block;width:min(100vw,480px);height:auto;max-height:100dvh;object-fit:contain}
+@keyframes splash-failsafe{to{visibility:hidden;pointer-events:none}}
+
+.login select{width:100%;padding:12px;font:inherit;border:1px solid #ccd4e2;border-radius:8px}.login small{color:#475569;line-height:1.6}

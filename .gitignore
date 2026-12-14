@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.zip
+
+.env*
+*.db*
+*.sqlite*
+*.pem
+*.key
+*.log
+uploads/
+coverage/
+test-results/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
