@@ -20,7 +20,7 @@ td .badge{display:inline-block;vertical-align:middle}
 td .badge~small{display:block;margin-top:8px;line-height:1.5}
 td .badge~small:empty{display:none}
 .card-receipt{line-height:1.6;overflow-wrap:anywhere}
-.sidebar-brand::before{content:none}.sidebar-brand{display:flex;align-items:center;min-height:28px}.sidebar-brand img{display:block;width:100%;max-width:190px;height:auto;filter:brightness(0) invert(1)}
+.sidebar-brand{display:flex;align-items:center;min-height:28px}
 .form label[hidden]{display:none}
 .report-scope{padding:0 24px;line-height:1.5;color:#68768b}
 .employee-filters{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:0 0 20px}.employee-filters label{display:grid;gap:6px;min-width:150px;flex:1}.employee-filters input,.employee-filters select{width:100%;min-width:0;padding:10px;border:1px solid #d9dfe8;border-radius:7px;background:#fff;color:inherit;font:inherit}.employee-filters button,.employee-filters>a{padding:11px 18px;white-space:nowrap}@media(max-width:640px){.employee-filters label{flex-basis:100%;min-width:0}.employee-filters button,.employee-filters>a{flex:1}}
@@ -217,9 +217,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 /* Shared company logo on the sign-in and setup cards. */
-.login .login-brand{display:flex;align-items:center;font-size:inherit;padding:0;min-height:30px}
-.login .login-brand::before{content:none}
-.login .login-brand img{display:block;width:220px;max-width:100%;height:auto}
+.login .login-brand{display:flex;align-items:center;font-size:24px;padding:0;min-height:30px}
+
 
 .attendance-punch-form{width:250px;display:grid;gap:12px}
 .attendance-punch-form label{display:grid;gap:6px;color:#66758e;font-size:12px}
@@ -1022,7 +1021,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .shell #sidebar{top:0;left:0;height:100dvh;max-width:calc(100vw - 48px);padding-top:18px;z-index:101}
  .mobile-menu-close{display:grid;place-items:center;position:absolute;top:18px;right:12px;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:#fff;font-size:30px;line-height:1;cursor:pointer;outline:none;box-shadow:none}
  .shell #sidebar .sidebar-brand{min-height:44px;padding-right:52px}
- .shell #sidebar .sidebar-brand img{max-width:156px}
  .mobile-menu-close:focus,.mobile-menu-close:hover{background:transparent;outline:none;box-shadow:none}
  .mobile-menu-close:focus-visible{text-decoration:underline;text-underline-offset:5px}
  .mobile-menu-backdrop:not([hidden]){display:block;position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:rgba(15,23,42,.4);z-index:100;cursor:pointer}

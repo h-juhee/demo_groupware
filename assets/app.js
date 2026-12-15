@@ -243,34 +243,29 @@ if (loginForm) {
   const role = loginForm.elements.email;
   const submit = loginForm.querySelector('button[type=submit]');
   const fields = document.createElement('div');
-  fields.style.cssText = 'display:grid;gap:14px';
+  fields.className = 'login-fields';
   fields.innerHTML = `
     <label>아이디<input type="text" autocomplete="off" placeholder="아이디를 입력해 주세요" required></label>
     <label>비밀번호<input type="password" autocomplete="off" placeholder="비밀번호를 입력해 주세요" required></label>
-    <div style="display:flex;gap:8px;align-items:center">
-      <div data-role-slot style="flex:1;min-width:0"></div>
-      <button type="button" style="width:auto;white-space:nowrap;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;padding:12px">데모 계정 넣기</button>
+    <div class="demo-accounts">
+      <button type="button" class="fill-demo" data-role="staff">직원계정(데모)</button>
+      <button type="button" class="fill-demo" data-role="admin">관리자계정(데모)</button>
     </div>`;
   const [userId, pass] = fields.querySelectorAll('input');
-  const roleLabel = role.closest('label');
-  roleLabel.replaceWith(fields);
-  role.setAttribute('aria-label', '데모 역할');
-  fields.querySelector('[data-role-slot]').append(role);
+  role.after(fields);
   submit.textContent = '로그인';
   const hint = loginForm.querySelector('small');
   hint.textContent = '데모 전용입니다. 실제 계정 정보는 입력하지 마세요. ' + hint.textContent;
   submit.after(hint);
   const samplePassword = 'demo1234!';
-  const fillDemo = () => {
-    userId.value = 'demo-' + role.value;
+  const fillDemo = event => {
+    userId.value = 'demo-' + event.currentTarget.dataset.role;
     pass.value = samplePassword;
     loginForm.querySelector('#login-error')?.remove();
     submit.focus();
   };
-  fields.querySelector('button').addEventListener('click', fillDemo);
-  role.addEventListener('change', () => {
-    if (userId.value || pass.value) fillDemo();
-  });
+  fields.querySelectorAll('.fill-demo').forEach(button => button.addEventListener('click', fillDemo));
+
   let submitting = false;
   loginForm.addEventListener('submit', async event => {
     event.preventDefault();
@@ -293,12 +288,12 @@ if (loginForm) {
     };
     try {
 
-      const account = Array.from(role.options).find(option => userId.value.trim() === 'demo-' + option.value);
+      const account = ['staff', 'lead', 'admin', 'finance'].find(id => userId.value.trim() === 'demo-' + id);
       if (!account || pass.value !== samplePassword) {
-        showError('데모 계정 정보가 맞지 않습니다. 데모 계정 넣기를 눌러 주세요.');
+        showError('데모 계정 정보가 맞지 않습니다. 아래에서 데모 계정을 선택해 주세요.');
         return;
       }
-      role.value = account.value;
+      role.value = account;
       await parent.runtimeReady;
       const response = await parent.localRequest(loginForm.getAttribute('action') || (parent.demoURL || parent.location.href), {
         method: 'POST', body: new FormData(loginForm), credentials: 'same-origin',

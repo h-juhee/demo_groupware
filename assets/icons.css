@@ -3,19 +3,6 @@ nav a {
   align-items: center;
 }
 
-.brand {
-  font-size: 0;
-}
-
-.brand::before {
-  content: "juhee's groupware";
-  font-size: 21px;
-}
-
-.brand span {
-  display: none;
-}
-
 nav a b {
   display: inline-flex;
   align-items: center;

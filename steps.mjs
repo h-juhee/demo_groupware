@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict'
 export default async p=>{
 const f=p.frameLocator('iframe'),l=s=>f.locator(s),wait=ms=>p.waitForTimeout(ms)
-const login=async id=>{await l('[name=email]').selectOption(id);await l('form.login-form button[type=submit]').click();await l("#sidebar").waitFor({state:"attached"})}
+const login=async id=>{
+  const role=id==='admin'?'admin':'staff'
+  await l('.fill-demo[data-role='+role+']').click()
+  const input=l('.login-form input[type=text]')
+  assert.equal(await input.inputValue(),'demo-'+role)
+  if(id!==role)await input.fill('demo-'+id)
+  await l('form.login-form button[type=submit]').click()
+  await l('#sidebar').waitFor({state:'attached'})
+}
 await login('admin')
 const go=async name=>{await p.evaluate(n=>navigate('?page='+n),name);await wait(110)}
 p.on('dialog',d=>d.accept())

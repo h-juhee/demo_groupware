@@ -48,11 +48,6 @@ aside {
   letter-spacing: -0.5px;
   padding: 0 12px;
 }
-.brand span {
-  color: #ffffff;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
 nav {
   margin-top: 34px;
   display: flex;
@@ -408,6 +403,36 @@ td small {
   margin: 15px 0;
   font-weight: 600;
 }
+.login .demo-accounts {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+
+.login .demo-accounts .fill-demo {
+  width: auto;
+  margin: 0;
+  padding: 4px;
+  background: transparent;
+  color: #3730a3;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.login .login-fields {
+  display: grid;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.login .login-fields label {
+  margin: 0;
+}
+
 .login input {
   padding: 12px;
   border: 1px solid #d8dfe8;

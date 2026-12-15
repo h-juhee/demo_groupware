@@ -30,7 +30,7 @@ try {
             try { checkCsrf(); }
             catch(AppError $ex) {
                 if(!$ajaxLogin&&!$u&&($_POST['action']??null)==='login') {
-                    $_SESSION['flash']='로그인 화면을 갱신했습니다. 데모 역할을 다시 선택해주세요.';
+                    $_SESSION['flash']='로그인 화면을 갱신했습니다. 다시 로그인해주세요.';
                     redirect('login');
                 }
                 throw $ex;
@@ -70,10 +70,10 @@ if($error&&$u) {ob_start();try{renderPage($u['mustChangePassword']?'password':$p
 $inlineLeaveError=$error&&$_SERVER['REQUEST_METHOD']==='POST'&&in_array($_POST['action']??'',['leave_create','leave_edit'],true)&&str_contains($content,'<!-- leave-submit-error -->');
 if($inlineLeaveError)$content=str_replace('<!-- leave-submit-error -->','<div class="error" id="leave-submit-error" role="alert" tabindex="-1">'.e($error).'</div>',$content);
 ?><!doctype html>
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2b4390"><meta name="apple-mobile-web-app-title" content="juhee's groupware"><title>juhee's groupware</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/admin.css"><link rel="stylesheet" href="assets/icons.css"><link rel="stylesheet" href="assets/php.css?v=77"><link rel="stylesheet" href="assets/branding.css?v=3"><script src="assets/splash.js?v=3"></script><script src="assets/app.js?v=20" defer></script><script src="assets/events.js" defer></script></head><body>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2b4390"><meta name="apple-mobile-web-app-title" content="GROUPWARE"><title>GROUPWARE</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/admin.css"><link rel="stylesheet" href="assets/icons.css"><link rel="stylesheet" href="assets/php.css?v=77"><link rel="stylesheet" href="assets/branding.css?v=3"><script src="assets/splash.js?v=3"></script><script src="assets/app.js?v=20" defer></script><script src="assets/events.js" defer></script></head><body>
 <div class="app-splash" aria-hidden="true"><img src="assets/splash.svg" alt="" width="1200" height="1200" fetchpriority="high"></div>
 <?php if($u): ?>
-<div class="shell"><aside id="sidebar"><button type="button" id="menu-close" class="mobile-menu-close" aria-label="메뉴 닫기">×</button><div class="brand sidebar-brand"><img src="assets/logo.svg" alt="juhee's groupware"></div><nav aria-label="주 메뉴">
+<div class="shell"><aside id="sidebar"><button type="button" id="menu-close" class="mobile-menu-close" aria-label="메뉴 닫기">×</button><div class="brand sidebar-brand">GROUPWARE</div><nav aria-label="주 메뉴">
 <?php
 $menu=['dashboard'=>'대시보드'];
 $menu+=['leaves'=>'내 연차','leave-calendar'=>'전사 휴가 일정'];
@@ -98,11 +98,11 @@ if(canViewAdmin($u)){
 }
 echo '<a class="nav-disabled" role="link" aria-disabled="true">'.navIcon('clock').'출퇴근 기록</a>';
 ?></nav></aside><button type="button" id="menu-backdrop" class="mobile-menu-backdrop" aria-label="메뉴 닫기" hidden tabindex="-1"></button><main><header><button class="hamb" id="menu-toggle" aria-label="메뉴 열기" aria-controls="sidebar" aria-expanded="false">☰</button><div class="header-profile"><span class="header-avatar"><?=e(mb_substr($u['name'],0,1))?></span><div class="header-user"><strong><?=e($u['name'])?>님</strong><small><?=e($u['department'])?> · <?=e($u['position'])?></small></div><?php buttonForm('logout','로그아웃',[],'header-logout'); ?></div></header><section class="content<?= canViewAdmin($u)&&in_array($page,['employees','admin-leaves','approvals','admin-history','admin-approvals'],true)?' employee-hub':'' ?>">
-<?php else: ?><div class="login"><?php if(isset($_SESSION['csrf'])){formStart('login',[],'login-form');}else{echo '<div class="login-panel">';} ?><div class="brand login-brand"><img src="assets/logo.svg" alt="juhee's groupware"></div><?php endif; ?>
+<?php else: ?><div class="login"><?php if(isset($_SESSION['csrf'])){formStart('login',[],'login-form');}else{echo '<div class="login-panel">';} ?><div class="brand login-brand">GROUPWARE</div><?php endif; ?>
 <?php if($error&&!$inlineLeaveError): ?><div class="error" role="alert"><?=e($error)?></div><?php endif; ?>
 <?php if(isset($_SESSION['flash'])): ?><?php if(!in_array($_SESSION['flash'],['로그인했습니다.','로그아웃했습니다.'],true)): ?><div class="notice" role="status"><?=e($_SESSION['flash'])?></div><?php endif;unset($_SESSION['flash']);endif; ?>
 <?php if($attendanceRevision&&!$error): ?><div data-attendance-sync="<?=e(url('attendance-revision',['scope'=>$page]))?>" data-revision="<?=e($attendanceRevision)?>"><div class="notice" role="status" hidden>다른 기기에서 근태 기록이 변경되었습니다. 입력 내용을 저장한 뒤 새로고침해주세요.</div></div><?php endif; ?>
 <?php if($u): echo $content; else: ?>
-<?php if(isset($_SESSION['csrf'])){echo '<label>데모 역할<select name="email"><option value="staff">직원</option><option value="lead">팀장</option><option value="admin">최종 관리자</option><option value="finance">카드 관리자</option></select></label><small>새로고침하면 입력 내용과 첨부 파일이 초기화됩니다.</small><button type="submit">데모 로그인</button>';} ?>
+<?php if(isset($_SESSION['csrf'])){echo '<input type="hidden" name="email" value="staff"><small>새로고침하면 입력 내용과 첨부 파일이 초기화됩니다.</small><button type="submit">데모 로그인</button>';} ?>
 <?php endif; ?>
 <?php if($u): ?></section></main></div><?php else: ?><?php echo isset($_SESSION['csrf'])?'</form>':'</div>'; ?></div><?php endif; ?></body></html>
