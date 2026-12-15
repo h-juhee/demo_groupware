@@ -239,13 +239,44 @@ document.addEventListener('click', async event => {
 
 const loginForm = document.querySelector('form.login-form');
 if (loginForm) {
+  // Portfolio-only sample credentials. Only the selected role goes to PHP-WASM.
+  const role = loginForm.elements.email;
+  const submit = loginForm.querySelector('button[type=submit]');
+  const fields = document.createElement('div');
+  fields.style.cssText = 'display:grid;gap:14px';
+  fields.innerHTML = `
+    <label>아이디<input type="text" autocomplete="off" placeholder="아이디를 입력해 주세요" required></label>
+    <label>비밀번호<input type="password" autocomplete="off" placeholder="비밀번호를 입력해 주세요" required></label>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div data-role-slot style="flex:1;min-width:0"></div>
+      <button type="button" style="width:auto;white-space:nowrap;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;padding:12px">데모 계정 넣기</button>
+    </div>`;
+  const [userId, pass] = fields.querySelectorAll('input');
+  const roleLabel = role.closest('label');
+  roleLabel.replaceWith(fields);
+  role.setAttribute('aria-label', '데모 역할');
+  fields.querySelector('[data-role-slot]').append(role);
+  submit.textContent = '로그인';
+  const hint = loginForm.querySelector('small');
+  hint.textContent = '데모 전용입니다. 실제 계정 정보는 입력하지 마세요. ' + hint.textContent;
+  submit.after(hint);
+  const samplePassword = 'demo1234!';
+  const fillDemo = () => {
+    userId.value = 'demo-' + role.value;
+    pass.value = samplePassword;
+    loginForm.querySelector('#login-error')?.remove();
+    submit.focus();
+  };
+  fields.querySelector('button').addEventListener('click', fillDemo);
+  role.addEventListener('change', () => {
+    if (userId.value || pass.value) fillDemo();
+  });
   let submitting = false;
   loginForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (submitting) return;
     submitting = true;
     const button = loginForm.querySelector('button[type=submit]');
-    const role = loginForm.elements.email;
     button.disabled = true;
     loginForm.setAttribute('aria-busy', 'true');
     const showError = message => {
@@ -258,10 +289,16 @@ if (loginForm) {
         button.before(error);
       }
       error.textContent = message;
-      role.setAttribute('aria-describedby', error.id);
+      userId.setAttribute('aria-describedby', error.id);
     };
     try {
 
+      const account = Array.from(role.options).find(option => userId.value.trim() === 'demo-' + option.value);
+      if (!account || pass.value !== samplePassword) {
+        showError('데모 계정 정보가 맞지 않습니다. 데모 계정 넣기를 눌러 주세요.');
+        return;
+      }
+      role.value = account.value;
       await parent.runtimeReady;
       const response = await parent.localRequest(loginForm.getAttribute('action') || (parent.demoURL || parent.location.href), {
         method: 'POST', body: new FormData(loginForm), credentials: 'same-origin',
